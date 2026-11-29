@@ -162,7 +162,7 @@ async function load(){[tours,employees,shifts,subcontractors,subInvoices,subInvo
  run(db.from('subcontractor_monthly_special_payments').select('*')),
  run(db.from('subcontractor_monthly_adjustments').select('*').order('created_at')),
  run(db.from('activity_logs').select('*').gte('created_at',new Date(Date.now()-48*60*60*1000).toISOString()).order('created_at',{ascending:false}).limit(100)),run(db.from('subcontractor_invoice_profiles').select('*')),run(db.from('subcontractor_self_billing_documents').select('*'))
- ]);try{[fleetVehicles,fleetTours]=await Promise.all([
+ ]);try{[fleetVehicles,fleetTours,fleetMaintenance,fleetParts,fleetMaintenanceParts]=await Promise.all([
  run(db.from('fleet_vehicles').select('*').order('vehicle_name')),
  run(db.from('fleet_vehicle_tours').select('*').order('tour_number')),
  run(db.from('fleet_maintenance').select('*').order('maintenance_date',{ascending:false})),run(db.from('fleet_parts').select('*').order('part_name')),run(db.from('fleet_maintenance_parts').select('*'))
