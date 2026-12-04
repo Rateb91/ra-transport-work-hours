@@ -81,6 +81,20 @@ body{background:#f3f6f4}
 @media(min-width:1500px){.app-layout{grid-template-columns:275px minmax(0,1fr);gap:26px}.sidebar{padding:20px 14px}.sidebar .tabs button{min-height:49px;font-size:14px}}
 @media(max-width:900px){.app-layout{grid-template-columns:210px minmax(0,1fr);gap:14px}.sidebar{padding:13px 8px}.sidebar .tabs button{font-size:12px;padding:9px 8px;gap:8px}}
 @media(max-width:650px){.wrap{padding:12px 9px}.app-layout{display:flex;flex-direction:column;gap:12px}.sidebar{position:relative;top:auto;width:100%;min-height:0;padding:10px;border-radius:13px}.sidebar-heading,.sidebar-footer{display:none}.sidebar .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.sidebar .tabs button{min-height:42px;padding:8px;font-size:12px}.sidebar .tabs button.hidden{display:none!important}.side-icon{width:19px;min-width:19px;height:19px;font-size:14px}.app-content{width:100%;gap:12px}.global-search-wrap{position:relative;top:auto}}
+
+/* Vereinfachte, gruppierte Navigation */
+.sidebar .nav-group{margin:2px 0;border:1px solid #ffffff16;border-radius:11px;overflow:hidden}
+.sidebar .nav-group>summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:44px;padding:10px 13px;color:#d8e5df;font-size:13px;font-weight:700;cursor:pointer;user-select:none}
+.sidebar .nav-group>summary::-webkit-details-marker{display:none}
+.sidebar .nav-group>summary:after{content:"›";margin-left:auto;font-size:20px;line-height:1;transform:rotate(0);transition:transform .15s}
+.sidebar .nav-group[open]>summary:after{transform:rotate(90deg)}
+.sidebar .nav-group>summary:hover{background:#ffffff12;color:#fff}
+.nav-group-icon{width:22px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;background:#ffffff16;color:#e2d2aa;font-size:15px}
+.nav-submenu{padding:3px 6px 7px 13px;display:grid;gap:4px}
+.sidebar .nav-submenu button{min-height:38px;padding:8px 9px 8px 10px;font-size:12px;border-radius:8px}
+.sidebar .nav-submenu .side-icon{width:19px;min-width:19px;height:19px;font-size:13px}
+.sidebar .nav-submenu button:not(.secondary){background:#d2c19a;color:#183a33;border-color:#dfd0ad}
+@media(max-width:650px){.sidebar .nav-group{margin:0}.sidebar .nav-group>summary{min-height:40px;padding:8px;font-size:12px;gap:7px}.nav-group-icon{width:19px;min-width:19px;height:19px}.nav-submenu{padding:4px;grid-template-columns:1fr}.sidebar .nav-submenu button{font-size:11px;min-height:36px;padding:7px}}
 </style></head>
 <body>
 <header class="top"><a href="#home" id="brandHome" class="brand-home" aria-label="RA Transport – Startseite"><span class="brand-mark"><svg viewBox="0 0 100 100" role="img" aria-label="RA Transport Logo"><rect x="2" y="2" width="96" height="96" rx="13" fill="#b9a779"/><g fill="#06332e"><path d="M24 7l3.2 9.5 10 .2-8 5.9 3 9.6-8.2-5.9-8 5.9 3-9.6-8-5.9 10-.2z"/><path d="M50 2l3.2 9.5 10 .2-8 5.9 3 9.6-8.2-5.9-8 5.9 3-9.6-8-5.9 10-.2z"/><path d="M76 7l3.2 9.5 10 .2-8 5.9 3 9.6-8.2-5.9-8 5.9 3-9.6-8-5.9 10-.2z"/><text x="50" y="79" text-anchor="middle" font-family="Georgia,serif" font-size="49" font-weight="bold" letter-spacing="-4">RA</text></g></svg></span><span class="brand-copy"><h1>RA Transport</h1><small>Touren- und Fahrerzeitenverwaltung</small></span></a><div id="userArea"></div></header>
@@ -88,7 +102,7 @@ body{background:#f3f6f4}
 <div id="notice" class="msg hidden"></div>
 <section id="auth" class="panel"><h2>Anmelden</h2><form id="authForm"><div class="grid"><div><label>E-Mail-Adresse</label><input id="email" type="email" required autocomplete="username"></div><div><label>Passwort</label><input id="password" type="password" minlength="8" required autocomplete="current-password"></div></div><div class="actions"><button>Anmelden</button></div></form><p class="muted">Der Zugang ist auf das bestehende Administratorkonto beschränkt.</p></section>
 <div id="app" class="hidden">
-<div class="global-search-wrap"><input id="globalSearch" type="search" placeholder="Suchen: Fahrer, Tour, Fahrzeug, Rechnung …" autocomplete="off" aria-label="Suche in allen Bereichen"><div id="globalSearchResults" class="global-search-results hidden"></div></div><div class="app-layout"><aside class="sidebar"><div class="sidebar-heading">HAUPTMENÜ</div><nav class="tabs" aria-label="Hauptnavigation"><button data-tab="dashboard"><span class="side-icon">⌂</span>Dashboard</button><button class="secondary" data-tab="daily"><span class="side-icon">◷</span>Arbeitszeiten</button><button class="secondary" data-tab="specialTrips"><span class="side-icon">€</span>SonderFahrten</button><button class="secondary" data-tab="tours"><span class="side-icon">▤</span>Tourenliste</button><button class="secondary" data-tab="employees"><span class="side-icon">♙</span>Fahrer</button><button class="secondary" data-tab="report"><span class="side-icon">▥</span>Monatsbericht</button><button class="secondary" data-tab="routeLinks"><span class="side-icon">⌖</span>Touren &amp; Apotheken</button><button class="secondary" data-tab="blocksView"><span class="side-icon">▦</span>Fahrzeuge &amp; Werkstatt</button><button class="secondary" data-tab="fleetWorkshop"><span class="side-icon">🔧</span>Werkstatt &amp; Lager</button><button class="secondary" data-tab="zipmend"><span class="side-icon">⇄</span>Zipmend</button><button class="secondary" data-tab="finanzen"><span class="side-icon">€</span>Finanzen</button><button class="secondary hidden" id="adminNav" data-tab="admin"><span class="side-icon">⚙</span>Admin</button></nav><div class="sidebar-footer">RA TRANSPORT<br><small>Management System</small></div></aside><div class="app-content">
+<div class="global-search-wrap"><input id="globalSearch" type="search" placeholder="Suchen: Fahrer, Tour, Fahrzeug, Rechnung …" autocomplete="off" aria-label="Suche in allen Bereichen"><div id="globalSearchResults" class="global-search-results hidden"></div></div><div class="app-layout"><aside class="sidebar"><div class="sidebar-heading">HAUPTMENÜ</div><nav class="tabs" aria-label="Hauptnavigation"><button data-tab="dashboard"><span class="side-icon">⌂</span>Dashboard</button><details class="nav-group"><summary><span class="nav-group-icon">▤</span>Disposition</summary><div class="nav-submenu"><button class="secondary" data-tab="daily"><span class="side-icon">◷</span>Arbeitszeiten</button><button class="secondary" data-tab="tours"><span class="side-icon">▤</span>Tourenliste</button><button class="secondary" data-tab="employees"><span class="side-icon">♙</span>Fahrer</button><button class="secondary" data-tab="routeLinks"><span class="side-icon">⌖</span>Touren &amp; Apotheken</button></div></details><details class="nav-group"><summary><span class="nav-group-icon">▦</span>Fuhrpark</summary><div class="nav-submenu"><button class="secondary" data-tab="blocksView"><span class="side-icon">▦</span>Fahrzeuge &amp; Touren</button><button class="secondary" data-tab="fleetWorkshop"><span class="side-icon">🔧</span>Werkstatt &amp; Lager</button></div></details><details class="nav-group"><summary><span class="nav-group-icon">€</span>Abrechnung</summary><div class="nav-submenu"><button class="secondary" data-tab="specialTrips"><span class="side-icon">€</span>Sonderfahrten</button><button class="secondary" data-tab="zipmend"><span class="side-icon">⇄</span>Zipmend</button><button class="secondary" data-tab="finanzen"><span class="side-icon">€</span>Finanzen</button></div></details><details class="nav-group"><summary><span class="nav-group-icon">▥</span>Berichte</summary><div class="nav-submenu"><button class="secondary" data-tab="report"><span class="side-icon">▥</span>Monatsbericht</button></div></details><details class="nav-group"><summary><span class="nav-group-icon">⚙</span>Verwaltung</summary><div class="nav-submenu"><button class="secondary hidden" id="adminNav" data-tab="admin"><span class="side-icon">⚙</span>Benutzer &amp; Rechte</button></div></details></nav><div class="sidebar-footer">RA TRANSPORT<br><small>Management System</small></div></aside><div class="app-content">
 <section id="admin" class="panel tab hidden">
 <div class="rowline"><div><h2>Admin – Benutzer &amp; Rechte</h2><p class="muted">Benutzerkonten, Rollen und Berechtigungen für jeden App-Bereich verwalten.</p></div><span class="badge">Super Admin</span></div>
 <div class="card"><h3>Neuen Mitarbeiterzugang erstellen</h3><form id="adminCreateForm"><div class="grid"><div><label>E-Mail-Adresse</label><input id="adminNewEmail" type="email" required></div><div><label>Startpasswort (mindestens 12 Zeichen)</label><input id="adminNewPassword" type="password" minlength="12" required autocomplete="new-password"></div></div><h4>Bereiche freigeben</h4><div id="adminNewPermissions" class="admin-perm-grid"></div><div class="actions"><button type="submit">Benutzer erstellen</button></div></form></div>
@@ -204,6 +218,14 @@ function renderGlobalSearch(){const input=$('globalSearch'),box=$('globalSearchR
 const ADMIN_MODULES=[["dashboard","Dashboard"],["daily","Arbeitszeiten"],["specialTrips","SonderFahrten"],["tours","Tourenliste"],["employees","Fahrer"],["report","Monatsbericht"],["routeLinks","Touren & Apotheken"],["blocksView","Fuhrpark"],["fleetWorkshop","Werkstatt & Lager"],["zipmend","Zipmend"],["finanzen","Finanzen"]];
 function canView(id){const key=id==="specialTrips"?"daily":id;return currentRole==="super_admin"||currentPermissions?.[key]?.view===true;}
 function canEdit(id){const key=id==="specialTrips"?"daily":id;return currentRole==="super_admin"||currentPermissions?.[key]?.edit===true;}
+function syncNavGroups(){
+ document.querySelectorAll('.nav-group').forEach(group=>{
+  const links=[...group.querySelectorAll('[data-tab]')];
+  const visible=links.some(link=>!link.classList.contains('hidden'));
+  group.classList.toggle('hidden',!visible);
+  if(links.some(link=>!link.classList.contains('secondary')))group.open=true;
+ });
+}
 function applyPermissions(){
  document.querySelectorAll('[data-tab]').forEach(b=>{const id=b.dataset.tab;b.classList.toggle('hidden',id!=="admin"&&!canView(id));});
  document.querySelectorAll('.tab').forEach(sec=>{
@@ -215,12 +237,15 @@ function applyPermissions(){
   sec.querySelectorAll('[data-del-employee],[data-del-shift],[data-del-tour],[data-del-fleet-vehicle],[data-del-fleet-tour],[data-edit-employee-name],[data-edit-zip],[data-del-zip]').forEach(el=>{el.disabled=readOnly;});
  });
  $('adminNav').classList.toggle('hidden',currentRole!=="super_admin"&&currentRole!=="admin");
+ syncNavGroups();
 }
 function openAppTab(id){
  if(id==="admin"&&!["super_admin","admin"].includes(currentRole)){notice("Kein Zugriff auf die Administration.",true);return;}
  if(id!=="admin"&&!canView(id)){notice("Für diesen Bereich hast du keine Berechtigung.",true);return;}
  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('hidden',x.id!==id));
  document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('secondary',x.dataset.tab!==id));
+ const active=document.querySelector('[data-tab="'+id+'"]');active?.closest('.nav-group')?.setAttribute('open','');
+ syncNavGroups();
  window.scrollTo({top:0,behavior:'smooth'});
  if(id==="admin")loadAdminUsers().catch(e=>notice(e.message,true));
 }
