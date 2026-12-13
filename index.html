@@ -110,6 +110,47 @@ body{background:#f3f6f4}
 .dashboard-backup h3,.dashboard-backup p{margin:0 0 5px}
 @media(max-width:850px){.dashboard-quick{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-main-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.dashboard-quick{grid-template-columns:1fr 1fr}.dashboard-quick button{min-height:68px;padding:10px;font-size:12px}.dashboard-finance{grid-template-columns:1fr}.dashboard-backup .actions{width:100%}.dashboard-backup .actions button{flex:1}}
+
+/* RA Transport UI polish – accessibility and responsive refinements */
+:root{color-scheme:light;scrollbar-color:#b9c8c0 #edf2ef}
+html{scroll-behavior:smooth}
+body{line-height:1.45}
+.top #userArea{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;font-size:13px;color:#f1f5f2}
+.top #userArea button{border:1px solid #ffffff45;background:#ffffff14;color:#fff;padding:9px 13px}
+.top #userArea button:hover{background:#ffffff25}
+button,input,select,textarea,summary,a{ -webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #c5a96d;outline-offset:3px}
+.sidebar .nav-group:has(.nav-submenu button:not(.secondary)){border-color:#c5ad7b;box-shadow:inset 3px 0 #c5ad7b}
+.sidebar .nav-group>summary{transition:background .15s ease,color .15s ease}
+.sidebar .nav-submenu button{transition:background .15s ease,border-color .15s ease}
+.app-content>.panel>h2{padding-bottom:11px;border-bottom:1px solid #e8eeea}
+.app-content>.panel h3{line-height:1.35}
+table tbody tr:hover td{background:#f7faf8}
+th{font-weight:700;letter-spacing:.01em}
+td{vertical-align:middle}
+input,select,textarea{transition:border-color .15s ease,box-shadow .15s ease}
+button{transition:background .15s ease,border-color .15s ease,box-shadow .15s ease}
+button:hover:not(:disabled){filter:brightness(.97)}
+.global-search-results{z-index:50}
+@media(max-width:900px){
+ .top{gap:10px}
+ .app-layout{min-height:0}
+ .sidebar{min-height:calc(100vh - 205px)}
+}
+@media(max-width:650px){
+ .top{align-items:flex-start}
+ .top #userArea{width:100%;justify-content:space-between;padding-left:60px}
+ .app-layout{min-height:0}
+ .sidebar{box-shadow:0 4px 14px rgba(12,48,44,.09)}
+ .sidebar .nav-group:has(.nav-submenu button:not(.secondary)){grid-column:1/-1}
+ .sidebar .nav-group>summary{min-height:42px}
+ .app-content>.panel>h2{font-size:17px}
+ table{overscroll-behavior-x:contain}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
 </style></head>
 <body>
 <header class="top"><a href="#home" id="brandHome" class="brand-home" aria-label="RA Transport – Startseite"><span class="brand-mark"><svg viewBox="0 0 100 100" role="img" aria-label="RA Transport Logo"><rect x="2" y="2" width="96" height="96" rx="13" fill="#b9a779"/><g fill="#06332e"><path d="M24 7l3.2 9.5 10 .2-8 5.9 3 9.6-8.2-5.9-8 5.9 3-9.6-8-5.9 10-.2z"/><path d="M50 2l3.2 9.5 10 .2-8 5.9 3 9.6-8.2-5.9-8 5.9 3-9.6-8-5.9 10-.2z"/><path d="M76 7l3.2 9.5 10 .2-8 5.9 3 9.6-8.2-5.9-8 5.9 3-9.6-8-5.9 10-.2z"/><text x="50" y="79" text-anchor="middle" font-family="Georgia,serif" font-size="49" font-weight="bold" letter-spacing="-4">RA</text></g></svg></span><span class="brand-copy"><h1>RA Transport</h1><small>Touren- und Fahrerzeitenverwaltung</small></span></a><div id="userArea"></div></header>
