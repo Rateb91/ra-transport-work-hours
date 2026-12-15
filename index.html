@@ -204,7 +204,7 @@ button:hover:not(:disabled){filter:brightness(.97)}
 <section id="routeLinks" class="panel tab hidden"><h2>Touren &amp; Apotheken</h2><p class="muted">Öffnen Sie die vorbereiteten Tourenseiten mit den Apothekenadressen und direkten Google-Maps-Links.</p><div class="grid"><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:16px"><h3>Rezepttour 92121</h3><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;margin=6&amp;data=https%3A%2F%2Frateb91.github.io%2Ftour-92121%2F" alt="QR-Code Rezepttour 92121" width="112" height="112" loading="lazy"></div><p class="muted">14 Apotheken · Adressen und Google Maps</p><a href="https://rateb91.github.io/tour-92121/" target="_blank" rel="noopener">Tour 92121 öffnen</a></div><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:16px"><h3>Rezepttour 92113</h3><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;margin=6&amp;data=https%3A%2F%2Frateb91.github.io%2Ftour-92121%2Ftour-92113%2F" alt="QR-Code Rezepttour 92113" width="112" height="112" loading="lazy"></div><p class="muted">20 Apotheken · Adressen und Google Maps</p><a href="https://rateb91.github.io/tour-92121/tour-92113/" target="_blank" rel="noopener">Tour 92113 öffnen</a></div><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:16px"><h3>Tour H594 – Samstag</h3><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;margin=6&amp;data=https%3A%2F%2Frateb91.github.io%2Ftour-92121%2Ftour-h594%2F" alt="QR-Code Tour H594" width="112" height="112" loading="lazy"></div><p class="muted">8 Apotheken · Adressen, Ankunftszeiten und Google Maps</p><a href="https://rateb91.github.io/tour-92121/tour-h594/" target="_blank" rel="noopener">Tour H594 öffnen</a></div></div><div class="card" style="margin-top:18px">
 <h3>Apothekenverwaltung</h3>
 <p class="muted">Links eine Tour wählen. Rechts erscheinen die zugehörigen Apotheken.</p>
-<div style="display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:20px;align-items:stretch" class="pharmacy-admin-layout">
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch" class="pharmacy-admin-layout">
 <aside class="card pharmacy-tour-sidebar" style="padding:18px;min-height:320px;background:var(--surface-2, var(--card))">
 <strong style="display:block;margin:4px 8px 16px;font-size:1.12rem">Touren auswählen</strong>
 <div id="routeTourChoices" style="display:grid;gap:12px">
@@ -213,28 +213,31 @@ button:hover:not(:disabled){filter:brightness(.97)}
 <button type="button" class="secondary pharmacy-tour-button" data-route-tour-choice="H594" aria-pressed="false"><span>Samstagstour</span><strong>H594</strong></button>
 </div>
 <select id="routeTourSelect" class="hidden" aria-hidden="true" tabindex="-1"><option value="92121">92121</option><option value="92113">92113</option><option value="H594">H594</option></select>
-</aside>
-<div style="min-width:0">
-<div class="rowline" style="gap:12px;align-items:end;flex-wrap:wrap">
-<div style="flex:1;min-width:180px"><label for="routePharmacySearch">Apotheke suchen</label><input id="routePharmacySearch" type="search" placeholder="Nummer oder Name eingeben"></div>
-<button type="button" id="routePharmacyAddToggle">＋ Neue Apotheke hinzufügen</button>
-</div>
-<div id="routePharmacyStatus" class="muted" style="margin:10px 0"></div>
-<div id="routePharmacyList" style="display:grid;gap:8px">Wähle links eine Tour aus.</div>
-<form id="routePharmacyForm" class="form-grid hidden" style="margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:12px">
+</aside><div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--line)"><button type="button" id="routePharmacyAddToggle">＋ Neue Apotheke hinzufügen</button></div><form id="routePharmacyForm" class="form-grid hidden" style="margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:12px">
 <h4 id="routePharmacyFormTitle" style="grid-column:1/-1;margin:0">Neue Apotheke hinzufügen</h4>
 <div><label for="routePharmacySelect">Position / Apothekennummer</label><input id="routePharmacySelect" type="number" min="1" max="999" step="1" required placeholder="z. B. 5"></div>
 <div><label for="routePharmacyName">Name der Apotheke</label><input id="routePharmacyName" maxlength="180" required placeholder="Name der Apotheke"></div>
 <div style="grid-column:1/-1"><label for="routePharmacyAddress">Adresse</label><input id="routePharmacyAddress" maxlength="300" required placeholder="Straße, PLZ Ort"></div>
 <div class="actions" style="grid-column:1/-1"><button type="submit" id="routePharmacySave">＋ Neue Apotheke hinzufügen</button><button type="button" class="secondary" id="routePharmacyCancel">Abbrechen</button></div>
 </form>
+
+<div style="min-width:0">
+<div class="rowline" style="gap:12px;align-items:end;flex-wrap:wrap">
+<div style="flex:1;min-width:180px"><label for="routePharmacySearch">Apotheke suchen</label><input id="routePharmacySearch" type="search" placeholder="Nummer oder Name eingeben"></div>
+
+</div>
+<div id="routePharmacyStatus" class="muted" style="margin:10px 0"></div>
+<div id="routePharmacyList" style="display:grid;gap:8px">Wähle links eine Tour aus.</div>
+
 </div></div>
 <style>
 .pharmacy-admin-layout .pharmacy-tour-sidebar{border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .pharmacy-admin-layout .pharmacy-tour-button{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:15px 16px;min-height:76px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--surface,transparent);color:var(--text,inherit)}
 .pharmacy-admin-layout .pharmacy-tour-button span{font-size:.82rem;opacity:.78}
-.pharmacy-admin-layout .pharmacy-tour-button strong{font-size:1.18rem;letter-spacing:.02em}
-.pharmacy-admin-layout [data-route-tour-choice][aria-pressed="true"]{background:var(--primary);color:white;border-color:var(--primary);box-shadow:0 3px 9px rgba(0,0,0,.14)}
+.pharmacy-admin-layout .pharmacy-tour-button strong{font-size:1.18rem;letter-spacing:.02em;color:inherit!important}
+.pharmacy-admin-layout .pharmacy-tour-button strong{color:inherit!important}
+.pharmacy-admin-layout [data-route-tour-choice][aria-pressed="true"]{background:var(--primary);color:#fff!important;border-color:var(--primary);box-shadow:0 3px 9px rgba(0,0,0,.14)}
+.pharmacy-admin-layout [data-route-tour-choice][aria-pressed="true"] span,.pharmacy-admin-layout [data-route-tour-choice][aria-pressed="true"] strong{color:#fff!important;opacity:1}
 #routePharmacyAddToggle{white-space:nowrap;min-height:42px}
 #routePharmacyForm{background:var(--surface-2,transparent)}
 @media(max-width:700px){.pharmacy-admin-layout{grid-template-columns:1fr!important}.pharmacy-admin-layout aside{position:static;min-height:0!important}.pharmacy-admin-layout #routeTourChoices{grid-template-columns:repeat(3,minmax(0,1fr))!important}.pharmacy-admin-layout .pharmacy-tour-button{min-height:68px;padding:10px}.pharmacy-admin-layout .pharmacy-tour-button strong{font-size:1rem}}
