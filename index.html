@@ -204,13 +204,13 @@ button:hover:not(:disabled){filter:brightness(.97)}
 <section id="routeLinks" class="panel tab hidden"><h2>Touren &amp; Apotheken</h2><p class="muted">Öffnen Sie die vorbereiteten Tourenseiten mit den Apothekenadressen und direkten Google-Maps-Links.</p><div class="grid"><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:16px"><h3>Rezepttour 92121</h3><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;margin=6&amp;data=https%3A%2F%2Frateb91.github.io%2Ftour-92121%2F" alt="QR-Code Rezepttour 92121" width="112" height="112" loading="lazy"></div><p class="muted">14 Apotheken · Adressen und Google Maps</p><a href="https://rateb91.github.io/tour-92121/" target="_blank" rel="noopener">Tour 92121 öffnen</a></div><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:16px"><h3>Rezepttour 92113</h3><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;margin=6&amp;data=https%3A%2F%2Frateb91.github.io%2Ftour-92121%2Ftour-92113%2F" alt="QR-Code Rezepttour 92113" width="112" height="112" loading="lazy"></div><p class="muted">20 Apotheken · Adressen und Google Maps</p><a href="https://rateb91.github.io/tour-92121/tour-92113/" target="_blank" rel="noopener">Tour 92113 öffnen</a></div><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:16px"><h3>Tour H594 – Samstag</h3><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;margin=6&amp;data=https%3A%2F%2Frateb91.github.io%2Ftour-92121%2Ftour-h594%2F" alt="QR-Code Tour H594" width="112" height="112" loading="lazy"></div><p class="muted">8 Apotheken · Adressen, Ankunftszeiten und Google Maps</p><a href="https://rateb91.github.io/tour-92121/tour-h594/" target="_blank" rel="noopener">Tour H594 öffnen</a></div></div><div class="card" style="margin-top:18px">
 <h3>Apothekenverwaltung</h3>
 <p class="muted">Links eine Tour wählen. Rechts erscheinen die zugehörigen Apotheken.</p>
-<div style="display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:18px;align-items:start" class="pharmacy-admin-layout">
-<aside class="card" style="padding:12px">
-<strong style="display:block;margin:4px 8px 12px">Touren</strong>
-<div id="routeTourChoices" style="display:grid;gap:8px">
-<button type="button" class="secondary" data-route-tour-choice="92121" aria-pressed="true">Tour 92121</button>
-<button type="button" class="secondary" data-route-tour-choice="92113" aria-pressed="false">Tour 92113</button>
-<button type="button" class="secondary" data-route-tour-choice="H594" aria-pressed="false">Tour H594</button>
+<div style="display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:20px;align-items:stretch" class="pharmacy-admin-layout">
+<aside class="card pharmacy-tour-sidebar" style="padding:18px;min-height:320px;background:var(--surface-2, var(--card))">
+<strong style="display:block;margin:4px 8px 16px;font-size:1.12rem">Touren auswählen</strong>
+<div id="routeTourChoices" style="display:grid;gap:12px">
+<button type="button" class="secondary pharmacy-tour-button" data-route-tour-choice="92121" aria-pressed="true"><span>Rezepttour</span><strong>92121</strong></button>
+<button type="button" class="secondary pharmacy-tour-button" data-route-tour-choice="92113" aria-pressed="false"><span>Rezepttour</span><strong>92113</strong></button>
+<button type="button" class="secondary pharmacy-tour-button" data-route-tour-choice="H594" aria-pressed="false"><span>Samstagstour</span><strong>H594</strong></button>
 </div>
 <select id="routeTourSelect" class="hidden" aria-hidden="true" tabindex="-1"><option value="92121">92121</option><option value="92113">92113</option><option value="H594">H594</option></select>
 </aside>
@@ -230,8 +230,14 @@ button:hover:not(:disabled){filter:brightness(.97)}
 </form>
 </div></div>
 <style>
-.pharmacy-admin-layout [data-route-tour-choice][aria-pressed="true"]{background:var(--primary);color:white;border-color:var(--primary)}
-@media(max-width:700px){.pharmacy-admin-layout{grid-template-columns:1fr!important}.pharmacy-admin-layout aside{position:static}.pharmacy-admin-layout #routeTourChoices{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.pharmacy-admin-layout .pharmacy-tour-sidebar{border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.pharmacy-admin-layout .pharmacy-tour-button{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:15px 16px;min-height:76px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--surface,transparent);color:var(--text,inherit)}
+.pharmacy-admin-layout .pharmacy-tour-button span{font-size:.82rem;opacity:.78}
+.pharmacy-admin-layout .pharmacy-tour-button strong{font-size:1.18rem;letter-spacing:.02em}
+.pharmacy-admin-layout [data-route-tour-choice][aria-pressed="true"]{background:var(--primary);color:white;border-color:var(--primary);box-shadow:0 3px 9px rgba(0,0,0,.14)}
+#routePharmacyAddToggle{white-space:nowrap;min-height:42px}
+#routePharmacyForm{background:var(--surface-2,transparent)}
+@media(max-width:700px){.pharmacy-admin-layout{grid-template-columns:1fr!important}.pharmacy-admin-layout aside{position:static;min-height:0!important}.pharmacy-admin-layout #routeTourChoices{grid-template-columns:repeat(3,minmax(0,1fr))!important}.pharmacy-admin-layout .pharmacy-tour-button{min-height:68px;padding:10px}.pharmacy-admin-layout .pharmacy-tour-button strong{font-size:1rem}}
 </style>
 </div></section>
 <section id="blocksView" class="panel tab hidden"><h2>Blocks View – Fuhrpark</h2><div class="actions" style="justify-content:flex-end;gap:8px"><button type="button" class="secondary" id="fleetRefresh">Aktualisieren</button><button type="button" id="fleetAddToggle">+ Fahrzeug hinzufügen</button></div><form id="fleetVehicleForm" class="hidden"><h3>Fahrzeug hinzufügen</h3><div class="grid"><div><label>Fahrzeugname / Modell</label><input id="fleetVehicleName" required placeholder="z. B. Mercedes Sprinter"></div><div><label>Kennzeichen</label><input id="fleetVehiclePlate" required placeholder="z. B. HER-RA 123"></div><div><label>Notiz (optional)</label><input id="fleetVehicleNotes" placeholder="z. B. Kühlfahrzeug"></div></div><div class="actions"><button type="submit">Fahrzeug hinzufügen</button></div></form><div id="fleetVehicleRows"></div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h3>Meine Fahrzeuge und Touren</h3><div id="fleetSelectedPanel" class="hidden" style="margin-top:18px"><div class="rowline"><h3 id="fleetSelectedTitle">Touren des Fahrzeugs</h3><span class="badge" id="fleetTourCount">0 Touren</span></div><form id="fleetTourForm"><div class="grid"><div><label>Tourennummer</label><input id="fleetTourNumber" required placeholder="z. B. H256"></div><div><label>Notiz (optional)</label><input id="fleetTourNotes" placeholder="z. B. Montag bis Freitag"></div></div><div class="actions"><button type="submit">Tour zum Fahrzeug hinzufügen</button></div></form><div id="fleetTourRows"></div></div></section>
