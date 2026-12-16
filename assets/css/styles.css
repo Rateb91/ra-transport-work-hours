@@ -207,3 +207,36 @@ body{font-family:Arial;padding:34px;color:#182522}h1{color:#06332e}table{width:1
 '+
  '@page{size:A4 portrait;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif}.sheet{position:relative;width:210mm;height:297mm;padding:10.5mm 0 0 24.5mm;overflow:hidden}.form{position:relative;width:152mm}.title{font-size:10pt;font-weight:700;margin:0 0 2.6mm;line-height:1.15}.datev{position:absolute;right:0;top:0;width:15mm;height:14mm;text-align:center}.datev-mark{height:8.5mm;width:15mm;background:#8bcf4d;margin:0 auto 1mm}.datev-word{font-size:11pt;font-weight:bold;color:#48a9a0;letter-spacing:-.5px}.meta{width:120mm;display:grid;grid-template-columns:42mm 76mm;grid-template-rows:5.2mm 5.2mm 5.2mm;column-gap:1mm;row-gap:1mm;align-items:center;margin-bottom:1.8mm}.meta label{font-size:9pt;font-weight:700;white-space:nowrap}.field{height:4.7mm;border:1px solid #111;padding:0 1mm;font-size:10pt;line-height:4.4mm;white-space:nowrap;overflow:hidden}.meta .pers-label{grid-column:1;grid-row:3}.meta .pers{grid-column:2;grid-row:3;width:15mm}.meta .month-label{grid-column:2;grid-row:3;margin-left:19mm}.meta .month{grid-column:2;grid-row:3;margin-left:39mm;width:37mm}.main{width:152mm;border-collapse:collapse;table-layout:fixed;border:1.5px solid #111;margin:0}.main th,.main td{border:1px solid #111;padding:0 1mm;font-size:8.5pt;height:5.55mm;line-height:1.05}.main th{height:7.2mm;background:#c8c8c8;text-align:center;font-weight:700;vertical-align:middle}.main th span{font-size:7.5pt;font-weight:400}.main th:nth-child(1){width:12mm}.main th:nth-child(2){width:16mm}.main th:nth-child(3){width:16mm}.main th:nth-child(4){width:14mm}.main th:nth-child(5){width:16mm}.main th:nth-child(6){width:8mm}.main th:nth-child(7){width:21mm}.main th:nth-child(8){width:49mm}.main td.day{text-align:center}.main td.duration{text-align:center}.main .sumrow td{height:6mm;border-top:0;border-left:0;border-right:0;font-weight:700}.main .sumrow .sumlabel{text-align:right}.main .sumrow .sumvalue{text-align:center;border-bottom:3px double #111;font-size:10pt}.signatures{width:152mm;display:grid;grid-template-columns:1fr 1fr;column-gap:8mm;margin:8mm 0 0}.sig{height:10mm;border-top:1px solid #555;text-align:center;padding-top:1mm;font-size:7.5pt;color:#555}.note{font-size:7.5pt;font-weight:700;margin-top:2.2mm;white-space:nowrap}.keys{display:grid;grid-template-columns:29mm 1fr;column-gap:1mm;align-items:start;margin:1mm 0 0 44mm;width:105mm}.keybox{height:21mm;border:1.5px solid #111;background:#c8c8c8;display:flex;align-items:center;justify-content:center;font-size:8pt;font-weight:700}.keylist{font-size:7.5pt;line-height:1.35;padding-top:0}.keylist b{display:inline-block;width:8mm}.copyright{position:absolute;left:24.5mm;bottom:8mm;font-size:7pt}.version{position:absolute;right:34mm;bottom:8mm;font-size:7pt}@media screen{body{background:#e9e9e9}.sheet{margin:16px auto;background:#fff;box-shadow:0 2px 12px #999}}@media print{.sheet{margin:0;box-shadow:none}}'+
  '
+
+
+/* Typography readability improvements — application UI only */
+.app-layout{font-size:16px}
+.app-content>.panel>h2{font-size:23px;line-height:1.3}
+.app-content h3{font-size:18px;line-height:1.4}
+.app-content h4{font-size:16px;line-height:1.4}
+.app-content p,.app-content li{font-size:15px;line-height:1.55}
+.app-content label{font-size:14px;line-height:1.4}
+.app-content .muted{font-size:14px;line-height:1.45}
+.app-content button{font-size:14px}
+.app-content input,.app-content select,.app-content textarea{font-size:16px}
+.app-content th,.app-content td{font-size:15px;line-height:1.45}
+.app-content th{font-size:13px}
+.app-content .badge{font-size:13px}
+.sidebar .tabs button{font-size:14px}
+.sidebar .nav-group>summary{font-size:14px}
+.sidebar .nav-submenu button{font-size:13px}
+.top #userArea{font-size:14px}
+@media(max-width:900px){
+ .sidebar .tabs button{font-size:13px}
+ .sidebar .nav-group>summary{font-size:13px}
+ .sidebar .nav-submenu button{font-size:13px}
+}
+@media(max-width:650px){
+ .app-content>.panel>h2{font-size:20px}
+ .app-content h3{font-size:17px}
+ .app-content p,.app-content li{font-size:15px}
+ .app-content label{font-size:14px}
+ .app-content th,.app-content td{font-size:14px}
+ .sidebar .tabs button{font-size:13px}
+ .sidebar .nav-submenu button{font-size:13px}
+}
