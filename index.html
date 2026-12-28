@@ -713,6 +713,7 @@ $('subTourRateForm').addEventListener('submit',async e=>{e.preventDefault();try{
  }
  $('rateAmount').value='';document.querySelectorAll('input[name="rateDays"]').forEach(x=>x.checked=false);await load();$('rateTour').value=tour;notice('Preis gespeichert für: '+days.map(d=>dayNames[d]).join(', ')+'.');
  }catch(x){notice(x.message,true);}});
+let subInvoiceDayOverrides={};
 let subInvoicePreviewConfirmed=false,subDieselConfirmed=false,subSpecialConfirmed=false,subDeductionConfirmed=false;
 function buildTourInvoicePreview(){
  const month=$('subBillingMonth').value,subId=$('subInvoiceCompany').value,sub=subcontractors.find(x=>x.id===subId),cutoff=$('subBillingCutoff').value;if(!month||!sub)return null;
@@ -721,7 +722,6 @@ function buildTourInvoicePreview(){
  const names={1:'Montag',2:'Dienstag',3:'Mittwoch',4:'Donnerstag',5:'Freitag',6:'Samstag'},tourMap=new Map();
  rates.forEach(r=>{const tour=String(r.tour_number).trim(),normalized=tour.toUpperCase(),day=Number(r.weekday);if(day<1||day>6||!Number.isFinite(day))return;if(!tourMap.has(normalized))tourMap.set(normalized,{tour,days:new Map()});tourMap.get(normalized).days.set(day,r);});
  const groups=[],missing=[];
- let subInvoiceDayOverrides={};
  tourMap.forEach(({tour,days})=>{
   const byRate=new Map();
   for(let date=new Date(monthStart);date<=lastDate;date.setUTCDate(date.getUTCDate()+1)){
