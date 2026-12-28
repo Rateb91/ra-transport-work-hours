@@ -733,7 +733,24 @@ function buildTourInvoicePreview(){
   }
   byRate.forEach(g=>{g.originalCount=g.count;g.originalWeekdayCount=g.weekdayCount;g.originalSaturdayCount=g.saturdayCount;g.amount=Math.round(g.count*g.rate*100)/100;groups.push(g);});
  });
- groups.forEach(g=>{if(Object.prototype.hasOwnProperty.call(subInvoiceDayOverrides,g.key)){const next=subInvoiceDayOverrides[g.key],original=g.originalCount;g.count=next;if(original>0){g.weekdayCount=Math.round(next*g.originalWeekdayCount/original);g.saturdayCount=next-g.weekdayCount;}else{g.weekdayCount=next;g.saturdayCount=0;}}g.amount=Math.round(g.count*g.rate*100)/100;});
+ const savedInvoice=subInvoices.find(x=>x.subcontractor_id===subId&&String(x.billing_month).slice(0,7)===month);
+ const savedLines=savedInvoice?subInvoiceLines.filter(x=>x.invoice_id===savedInvoice.id&&String(x.tour_number||'').trim()):[];
+ const usedSavedLines=new Set();
+ groups.forEach(g=>{
+  if(Object.prototype.hasOwnProperty.call(subInvoiceDayOverrides,g.key)){
+   const next=subInvoiceDayOverrides[g.key],original=g.originalCount;g.count=next;
+   if(original>0){g.weekdayCount=Math.round(next*g.originalWeekdayCount/original);g.saturdayCount=next-g.weekdayCount;}
+   else{g.weekdayCount=next;g.saturdayCount=0;}
+  }else if(savedInvoice){
+   const lineIndex=savedLines.findIndex((line,index)=>!usedSavedLines.has(index)&&String(line.tour_number||'').trim().toUpperCase()===g.tour.toUpperCase()&&Math.abs(Number(line.day_rate??line.hourly_rate??0)-g.rate)<0.001);
+   if(lineIndex>=0){
+    usedSavedLines.add(lineIndex);
+    const line=savedLines[lineIndex],weekday=Number(line.weekday_count||0),saturday=Number(line.saturday_count||0),savedCount=Number(line.day_count??(weekday+saturday));
+    g.weekdayCount=weekday;g.saturdayCount=saturday;g.count=savedCount;
+   }
+  }
+  g.amount=Math.round(g.count*g.rate*100)/100;
+ });
  groups.sort((a,b)=>a.tour.localeCompare(b.tour,undefined,{numeric:true})||a.rate-b.rate);
  const dieselInputs=[...document.querySelectorAll('[data-group-diesel]')],dieselValues={};
  dieselInputs.forEach(el=>{dieselValues[el.dataset.groupDiesel]=Number(el.value||0);});
